@@ -326,6 +326,62 @@ th{background:#f3f4f6}
   #cityFilter{flex:1;min-width:150px;font-size:13px!important}
 }
 
+/* Shared results use the mobile property cards on desktop too. */
+@media screen and (min-width:701px){
+  body.shared-result{overflow-x:hidden}
+  body.shared-result main{width:100%;max-width:1480px;margin:16px auto;padding:0 18px}
+  body.shared-result h1{font-size:22px;line-height:1.35}
+  body.shared-result .note{font-size:13px;margin-bottom:10px}
+  body.shared-result main>section.card:first-of-type{padding:0;border:0;background:transparent;margin:0 0 10px}
+  body.shared-result #status{margin:0;padding:8px 10px;font-size:12px;line-height:1.5}
+  body.shared-result main>section.card:nth-of-type(2){padding:14px}
+  body.shared-result .city-filter{margin-bottom:8px!important}
+  body.shared-result .wrap{width:100%;overflow:visible!important}
+  body.shared-result .wrap table{display:none!important}
+  body.shared-result .mobile-list{
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));
+    gap:10px;
+    align-items:start;
+  }
+  body.shared-result .mobile-city{
+    grid-column:1/-1;
+    margin:5px 0 0;
+    padding:8px 10px;
+    background:#333;
+    color:#fff;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:700;
+  }
+  body.shared-result .mobile-property{
+    min-width:0;
+    margin:0;
+    padding:12px;
+    background:#fff;
+    border:2px solid #d8d8d8;
+    border-radius:10px;
+    box-shadow:0 1px 3px rgba(0,0,0,.07);
+  }
+  body.shared-result .mobile-property:nth-of-type(odd){border-color:#bfcfe0}
+  body.shared-result .mobile-property:nth-of-type(even){border-color:#d8c7b5}
+  body.shared-result .mobile-date{margin:-2px -2px 8px;padding:6px 8px;background:#f1f3f5;border-radius:6px;font-size:12px;font-weight:700;color:#444}
+  body.shared-result .mobile-address{padding:8px 9px;background:#f7f9fb;border:1px solid #d9e2eb;border-radius:7px;font-size:13px;line-height:1.5;font-weight:600;cursor:pointer;overflow-wrap:anywhere;word-break:break-word}
+  body.shared-result .mobile-address::before{content:"住所（クリックでコピー）";display:block;margin-bottom:3px;font-size:10px;font-weight:700;color:#68717a}
+  body.shared-result .mobile-address.copied{background:#eaf7ea;border-color:#9ed09e}
+  body.shared-result .mobile-name-room{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin-top:8px}
+  body.shared-result .mobile-name{min-width:0;padding:8px 9px;background:#fff8e8;border:1px solid #ead8a8;border-radius:7px;font-size:14px;line-height:1.45;font-weight:700;overflow-wrap:anywhere;word-break:break-word}
+  body.shared-result .mobile-room{min-width:58px;padding:8px 9px;background:#f5f0ff;border:1px solid #d8c9ef;border-radius:7px;font-size:14px;line-height:1.45;font-weight:700;text-align:center}
+  body.shared-result .mobile-agent{margin-top:8px;padding:7px 9px;background:#f7f7f7;border-radius:7px;font-size:12px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+  body.shared-result .mobile-agent::before{content:"元付  ";font-weight:700;color:#666}
+  body.shared-result .mobile-key{margin-top:8px;padding:8px 9px;background:#fff4f4;border:1px solid #edcaca;border-radius:7px;font-size:13px;line-height:1.5;font-weight:700;overflow-wrap:anywhere;word-break:break-word}
+  body.shared-result .mobile-key::before{content:"🔑 鍵所在  ";font-weight:700;color:#7a5555}
+  body.shared-result .mobile-id{margin-top:7px;font-size:11px;color:#777;overflow-wrap:anywhere}
+  body.shared-result .mobile-id::before{content:"管理番号  ";font-weight:700;color:#666}
+  body.shared-result .mobile-photo{margin-top:3px;font-size:10px;color:#888}
+  body.shared-result .mobile-photo::before{content:"写真  ";font-weight:700}
+}
+
 </style>
 </head>
 <body>
@@ -1184,6 +1240,7 @@ async function restoreSharedResult(){
     const res=await jsonpGet(id);
     if(!res||!res.ok||!res.data||!Array.isArray(res.data.hits)){status('共有結果が見つかりませんでした。共有URLが正しいか確認してください。');return true;}
     const data=res.data;
+    document.body.classList.add('shared-result');
     hits=data.hits.map(r=>({id:r.id||'',photo:Number(r.photo||0),name:r.name||'',room:r.room||'',agent:r.agent||'',address:r.address||'',adkey:r.adkey||'',dateText:r.dateText||''}));
     sortByAddress(false);
     drop.style.display='none';
